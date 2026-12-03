@@ -9,6 +9,7 @@
             <a asp-controller="Home" asp-action="Index">Inicio</a>
             @if (User.Identity?.IsAuthenticated == true)
             {
+                <a asp-controller="Mantenimientos" asp-action="Index">Mantenimientos</a>
                 <a asp-controller="Profile" asp-action="Index">Mi perfil</a>
                 @if (User.IsInRole("Administrador")) { <a asp-controller="Admin" asp-action="Index">Administración</a> }
                 <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form"><button class="nav-button" type="submit">Cerrar sesión</button></form>

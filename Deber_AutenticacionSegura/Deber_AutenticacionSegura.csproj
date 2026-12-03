@@ -9,6 +9,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <EmbeddedResource Include="Data/mantenimientos.sql" LogicalName="AD02.mantenimientos.sql" />
+        <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.7" />
         <PackageReference
                 Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore"
                 Version="10.0.15" />

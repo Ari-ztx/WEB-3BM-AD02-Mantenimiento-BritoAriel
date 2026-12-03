@@ -2,6 +2,7 @@ using Deber_AutenticacionSegura.Data;
 using Deber_AutenticacionSegura.Models;
 using Deber_AutenticacionSegura.Services;
 using Deber_AutenticacionSegura.Infrastructure;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -48,8 +49,15 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 });
 
 // Configura la cookie de autenticación.
+var clavesDeSesionLocal = builder.Environment.IsDevelopment() ? new EphemeralDataProtectionProvider() : null;
 builder.Services.ConfigureApplicationCookie(options =>
 {
+    if (clavesDeSesionLocal is not null)
+    {
+        // Cada ejecución local empieza con una sesión nueva.
+        options.DataProtectionProvider = clavesDeSesionLocal;
+        options.Cookie.Name = "TallerSeguro.SesionLocal";
+    }
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
 
@@ -62,6 +70,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddScoped<AuthenticationService>();
+builder.Services.AddScoped<MantenimientoRepository>();
+builder.Services.AddScoped<MantenimientoService>();
 builder.Services.AddScoped<UserManagementService>();
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 

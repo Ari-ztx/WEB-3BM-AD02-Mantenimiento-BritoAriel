@@ -1,0 +1,35 @@
+@model Mantenimiento
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Deber_AutenticacionSegura.Services
+@{
+    var accion = Model.Id == 0 ? "Crear" : "Editar";
+    ViewData["Title"] = Model.Id == 0 ? "Registrar mantenimiento" : "Editar mantenimiento";
+    Catalogos catalogos = ViewBag.Catalogos;
+}
+<section class="container narrow">
+    <div class="card profile-card">
+        <h1>@ViewData["Title"]</h1>
+        <form asp-action="@accion" asp-route-id="@(Model.Id == 0 ? (int?)null : Model.Id)" method="post">
+            <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+            <div class="field"><label asp-for="IdVehiculo">Placa del vehículo</label>
+                <select asp-for="IdVehiculo" asp-items='new SelectList(catalogos.Vehiculos, "Id", "Nombre")' required><option value="">Selecciona una placa</option></select></div>
+            <div class="field"><label asp-for="IdTipoMantenimiento">Tipo de mantenimiento</label>
+                <select asp-for="IdTipoMantenimiento" asp-items='new SelectList(catalogos.Tipos, "Id", "Nombre")' required><option value="">Selecciona un servicio</option></select></div>
+            <div class="field"><label asp-for="Fecha"></label><input asp-for="Fecha" type="date" asp-format="{0:yyyy-MM-dd}" required /></div>
+            <div class="field"><label asp-for="Hora"></label><input asp-for="Hora" type="time" asp-format="{0:HH:mm}" required /></div>
+            <div class="field"><label asp-for="Kilometraje">Kilometraje (km)</label><input asp-for="Kilometraje" type="number" min="0" required /></div>
+            <fieldset><legend>Estado</legend>
+                @foreach (var estado in MantenimientoService.Estados)
+                {
+                    <label><input asp-for="Estado" id="@("estado-" + estado.Replace(" ", "-"))" type="radio" value="@estado" required /> @estado</label>
+                }
+            </fieldset>
+            <div class="field"><label asp-for="Observaciones">Observaciones (opcional)</label><textarea asp-for="Observaciones" rows="3" maxlength="500"></textarea></div>
+            <div class="button-row"><button class="button button-primary" type="submit">Guardar</button><a class="button button-secondary" asp-action="Index">Volver</a></div>
+        </form>
+    </div>
+</section>
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}

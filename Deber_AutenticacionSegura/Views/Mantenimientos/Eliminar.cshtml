@@ -1,0 +1,12 @@
+@model Solicitud
+@{ ViewData["Title"] = "Eliminar mantenimiento"; }
+<section class="container narrow">
+    <div class="card message-card">
+        <h1>Eliminar mantenimiento</h1>
+        <p>¿Quieres eliminar el servicio de <strong>@Model.Servicio</strong> para el vehículo <strong>@Model.Placa</strong> del @Model.Datos.Fecha?.ToString("dd/MM/yyyy") a las @Model.Datos.Hora?.ToString("HH:mm")?</p>
+        <form asp-action="Eliminar" asp-route-id="@Model.Datos.Id" method="post" class="button-row">
+            <button type="submit" class="button button-primary">Sí, eliminar</button>
+            <a asp-action="Index" class="button button-secondary">Cancelar</a>
+        </form>
+    </div>
+</section>

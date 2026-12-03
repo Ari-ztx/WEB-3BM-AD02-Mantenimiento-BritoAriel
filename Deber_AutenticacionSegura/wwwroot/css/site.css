@@ -54,6 +54,7 @@ h2 { font-size: 20px; }
 .auth-card h1, .auth-card h2, .message-card h1 { font-size: 22px; margin-bottom: 8px; }
 .card-subtitle, .profile-card > p, .message-card > p:not(.eyebrow) { color: var(--muted); font-size: 14px; }
 .field { margin: 16px 0; }
+.field select, .field textarea { width: 100%; padding: 9px 10px; border: 1px solid #abb7c1; border-radius: 4px; background: white; color: var(--ink); font: inherit; }
 .field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
 .field input, .table-form select { width: 100%; padding: 9px 10px; border: 1px solid #abb7c1; border-radius: 4px; background: white; color: var(--ink); }
 .field input:focus, .table-form select:focus { outline: 2px solid #9ab9d3; border-color: var(--primary); }

@@ -1,6 +1,35 @@
-# Autenticación segura para un taller
+# Taller Seguro · AD02 Mantenimientos de vehículos
 
-Actividad AA01 de Programación Web I. La aplicación se centra en registro, inicio de sesión, recuperación de contraseña, perfil y gestión de roles. Utiliza ASP.NET Core MVC, Identity, Entity Framework Core y SQL Server. El CRUD de mantenimientos no forma parte de esta actividad.
+Aplicación ASP.NET Core MVC para registrar y gestionar solicitudes de mantenimiento. Reutiliza las cuentas de AA01. Cada cuenta consulta, edita y elimina sus propias solicitudes.
+
+## Probar AD02 en Rider
+
+Desde la carpeta que contiene el archivo .csproj, ejecuta estos comandos con la instancia de SQL Server configurada en marcha.
+
+```powershell
+dotnet restore
+dotnet ef database update
+dotnet run --launch-profile https
+```
+
+La migración MantenimientosAD02 ejecuta Data/mantenimientos.sql dentro de la base del login. Crea las tres tablas y carga cinco vehículos y cinco servicios. Usa el perfil HTTPS para que el navegador envíe la cookie de sesión. Inicia sesión y abre **Mantenimientos → Registrar mantenimiento**.
+
+| Prueba | Resultado esperado |
+| --- | --- |
+| Cambiar una descripción visible (Nombre) en TiposMantenimiento y recargar el formulario | El desplegable muestra el nombre actualizado. |
+| Registrar una solicitud con fecha, hora y kilometraje | El listado muestra placa, servicio y datos guardados. |
+| Enviar un kilometraje negativo o un identificador de catálogo inexistente | El servidor rechaza el envío y vuelve a cargar las opciones. |
+| Editar la solicitud y cambiar el estado | Los desplegables recuperan los valores guardados y el listado refleja el cambio. |
+| Reiniciar la aplicación y volver a entrar | La misma cuenta recupera su solicitud. |
+| Abrir Eliminar, cancelar y luego repetir confirmando | Cancelar conserva el registro. Confirmar lo elimina de SQL Server. |
+
+El controlador MantenimientosController llama a MantenimientoService para validar los datos y coordinar las operaciones. MantenimientoRepository usa Microsoft.Data.SqlClient y parámetros SQL. Las claves foráneas vinculan cada solicitud con el vehículo, el servicio y la cuenta.
+
+Como alternativa a `dotnet ef database update`, abre `Deber_AutenticacionSegura/instalar-ad02.sql` en SQL Server Management Studio y ejecútalo en la instancia configurada. El script crea la base predeterminada y aplica las migraciones pendientes, incluidos los catálogos.
+
+## Registro de uso de IA en AD02
+
+Ariel solicitó integrar el CRUD en el proyecto con el login existente. Codex adaptó el menú y las vistas, implementó la validación y el acceso parametrizado con ADO.NET e incorporó la migración con datos iniciales. Se comprobó la compilación para .NET 10 y la generación del script de instalación con EF Core. Las pruebas de la tabla anterior requieren ejecutar la aplicación con SQL Server disponible.
 
 ## 1. Herramientas necesarias
 
@@ -119,7 +148,7 @@ Para el correo, verifica la bandeja de entrada y la carpeta de correo no deseado
 
 ## 8. Entrega
 
-Crea un repositorio **nuevo**, exclusivo de esta actividad, con el formato `WEB-[PARALELO]-B1-AA01-AutenticacionSegura-[ApellidoNombre]`. Incluye código, migraciones, script SQL y este README. Revisa los archivos y el historial antes de publicar; no subas contraseñas, claves SMTP ni tokens. Completa `REGISTRO_IA_BORRADOR.md` con tus correcciones y verificaciones reales y expórtalo a PDF. Envía los elementos solicitados mediante el formulario institucional y comprueba que los enlaces sean accesibles.
+El nombre sugerido para el repositorio de AD02 es `WEB-3BM-AD02-Mantenimiento-BritoAriel`. Incluye el proyecto, los scripts SQL, este README y el registro de uso de IA.
 
 En un despliegue público se necesita una URL HTTPS accesible, certificado válido, configuración de conexión cifrada, un proveedor de correo autorizado y gestión segura de secretos y claves de protección de datos. No se debe utilizar `localhost` como enlace para otras personas. Las variables de entorno usan `__` para separar niveles; por ejemplo, `Smtp__Password`.
 

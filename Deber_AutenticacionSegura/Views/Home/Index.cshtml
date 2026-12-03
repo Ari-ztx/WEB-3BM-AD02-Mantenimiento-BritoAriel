@@ -5,7 +5,8 @@
     {
         <p>Bienvenido. Desde aquí puedes consultar tu información y cambiar tu contraseña.</p>
         <div class="button-row">
-            <a class="button button-primary" asp-controller="Profile" asp-action="Index">Mi perfil</a>
+            <a class="button button-primary" asp-controller="Mantenimientos" asp-action="Index">Mis mantenimientos</a>
+            <a class="button button-secondary" asp-controller="Profile" asp-action="Index">Mi perfil</a>
             @if (User.IsInRole("Administrador"))
             {
                 <a class="button button-secondary" asp-controller="Admin" asp-action="Index">Administrar usuarios</a>
